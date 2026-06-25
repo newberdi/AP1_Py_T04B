@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #0f0f1a;
+    color: #e0e0e0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: #1a1a2e;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+    max-width: 480px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 32px;
+    letter-spacing: -0.5px;
+}
+h1 span { color: #7c5cfc; }
+
+/* ===== АВТОРИЗАЦИЯ ===== */
+.auth-panel {
+    background: #12121f;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid #252540;
+}
+.auth-panel h3 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #7c5cfc;
+    margin-bottom: 20px;
+}
+.input-group { margin-bottom: 12px; }
+.input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #1a1a2e;
+    border: 1.5px solid #252540;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.input-group input:focus { border-color: #7c5cfc; }
+.input-group input::placeholder { color: #555; }
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+.auth-message {
+    margin-top: 12px;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+.auth-message.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.auth-message.success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+    background: #7c5cfc;
+    color: #ffffff;
+    flex: 1;
+}
+.btn-primary:hover { background: #6a4ae0; }
+.btn-secondary {
+    background: #252540;
+    color: #b0b0cc;
+    flex: 1;
+}
+.btn-secondary:hover { background: #303055; color: #ffffff; }
+.btn-success { background: #22c55e; color: #000; }
+.btn-success:hover { background: #1ea84e; }
+.btn-warning { background: #f59e0b; color: #000; }
+.btn-warning:hover { background: #d98c09; }
+.btn-danger {
+    background: transparent;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 8px 16px;
+    font-size: 12px;
+}
+.btn-danger:hover { background: rgba(239, 68, 68, 0.1); }
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+    background: #252540;
+    color: #b0b0cc;
+}
+.btn-sm:hover { background: #303055; color: #fff; }
+.btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+/* ===== СТАТУС ===== */
+.status {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    background: #12121f;
+    border: 1px solid #252540;
+}
+.status.active { color: #22c55e; border-color: rgba(34, 197, 94, 0.3); }
+.status.waiting { color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); }
+.status.error { color: #ef4444; border-color: rgba(239, 68, 68, 0.3); }
+.status.draw { color: #888; }
+.status.info { color: #7c5cfc; border-color: rgba(124, 92, 252, 0.3); }
+
+/* ===== ИГРОВОЕ ПОЛЕ ===== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    aspect-ratio: 1;
+    margin: 0 auto 24px;
+    max-width: 300px;
+}
+.cell {
+    background: #12121f;
+    border: 1.5px solid #252540;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+    aspect-ratio: 1;
+}
+.cell:hover:not(.disabled) {
+    background: #1e1e35;
+    border-color: #7c5cfc;
+}
+.cell.x { color: #7c5cfc; border-color: rgba(124, 92, 252, 0.4); }
+.cell.o { color: #f59e0b; border-color: rgba(245, 158, 11, 0.4); }
+.cell.disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* ===== ИНФОРМАЦИЯ ОБ ИГРЕ ===== */
+.game-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+.game-info-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #555;
+}
+.game-info-row .label {
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.game-info-row .value {
+    color: #999;
+    font-weight: 500;
+}
+.game-info-row .value.highlight { color: #7c5cfc; }
+.game-info-row .value.x-color { color: #7c5cfc; }
+.game-info-row .value.o-color { color: #f59e0b; }
+
+/* ===== ДОСТУПНЫЕ ИГРЫ ===== */
+.games-section {
+    margin-top: 24px;
+    text-align: center;
+}
+.games-section h3 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #7c5cfc;
+    margin-bottom: 12px;
+}
+.games-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+.games-list li {
+    background: #12121f;
+    border: 1px solid #252540;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.games-list .game-id {
+    color: #7c5cfc;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 13px;
+}
+.games-list .game-creator {
+    color: #999;
+    font-size: 11px;
+}
+.hidden { display: none; }
+.user-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #252540;
+}
+.user-bar .username {
+    color: #7c5cfc;
+    font-weight: 600;
+    font-size: 14px;
+}

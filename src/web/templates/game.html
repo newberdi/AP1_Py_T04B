@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крестики-нолики</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>крестики<span>.</span>нолики</h1>
+
+        <!-- ПАНЕЛЬ АВТОРИЗАЦИИ -->
+        <div id="authPanel">
+            <div class="auth-panel">
+                <h3>Вход или регистрация</h3>
+                <div id="authMessage"></div>
+                <div class="input-group">
+                    <input type="text" id="loginInput" placeholder="Логин">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="passwordInput" placeholder="Пароль">
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" onclick="signin()">Войти</button>
+                    <button class="btn btn-secondary" onclick="signup()">Регистрация</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ИГРОВАЯ ПАНЕЛЬ -->
+        <div id="gamePanel" class="hidden">
+            <div class="user-bar">
+                <span>👤 <span class="username" id="userLogin"></span></span>
+                <button class="btn btn-danger" onclick="logout()">Выйти</button>
+            </div>
+
+            <div class="status info" id="status">Готов к игре! Выберите режим.</div>
+
+            <div class="board" id="board"></div>
+
+            <div class="game-info" id="gameInfo"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="createGame(false)">🤖 С компьютером</button>
+                <button class="btn btn-warning" onclick="createGame(true)">👥 Создать PvP</button>
+                <button class="btn btn-sm" onclick="loadAvailableGames()">🔄 Обновить</button>
+            </div>
+
+            <div class="games-section">
+                <h3>Доступные PvP игры</h3>
+                <ul class="games-list" id="gamesList">
+                    <li style="color: #555; justify-content: center;">Загрузка...</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
